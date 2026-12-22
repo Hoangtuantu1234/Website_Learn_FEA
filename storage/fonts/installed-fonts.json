@@ -1,0 +1,34 @@
+{
+    "great vibes": {
+        "normal": "great_vibes_normal_dfefb61a3041d3a73d616bdfa48ddec4"
+    },
+    "montserrat": {
+        "500": "montserrat_500_2da570d656c67ef7297f2b0b288ce8bc",
+        "bold_italic": "montserrat_bold_italic_99ff9c44c1d3f6f26e4012494421889d",
+        "bold": "montserrat_bold_251805f22f376c685d401bff71e8e1d4"
+    },
+    "inter": {
+        "500": "E:\\DATN\\storage\\fonts\/inter_500_8a2fb0760be6136e1e46f347e7696aee",
+        "600": "E:\\DATN\\storage\\fonts\/inter_600_a5dae6397d1a67e0bd6ea4d7d2edb1dc",
+        "normal": "E:\\DATN\\storage\\fonts\/inter_normal_b2ddf31b3be9b3ec6399a38d641317b6",
+        "bold": "inter_bold_4f6a2c02e0ebd02b4139f1b7c21dadc9"
+    },
+    "poppins": {
+        "500": "poppins_500_2a496847b9018af565e71324a9cbc097",
+        "600": "poppins_600_154dcc58b1e77916e556017f33cbcd2e",
+        "normal": "poppins_normal_41eae6f88194706e4cb26de3ac737d8a",
+        "bold": "poppins_bold_c611dfa86762dbed0a7fd1e3d5f1a36c"
+    },
+    "dancing script": {
+        "500": "dancing_script_500_d217c253aba219fb4bcc7a60e024b0c8",
+        "600": "dancing_script_600_ef56bfe89581a6a77e37b6d5cdf908c7",
+        "normal": "dancing_script_normal_3d540ce61be3387cc1d68ad55ced41b6",
+        "bold": "dancing_script_bold_473c916ba1dadd24a2c92fc1a1461a97"
+    },
+    "alex brush": {
+        "normal": "alex_brush_normal_a0eda777a3dbd98173f168db380e3824"
+    },
+    "allura": {
+        "normal": "allura_normal_02baa9c98be68ba2e5ab5b060c23efa3"
+    }
+}

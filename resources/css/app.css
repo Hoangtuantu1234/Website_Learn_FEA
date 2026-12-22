@@ -1,0 +1,1965 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+
+@source '../views/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+[data-math-content] {
+    overflow-wrap: anywhere;
+}
+
+[data-math-content] .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+}
+
+[data-math-content] .katex {
+    max-width: 100%;
+}
+
+/* Tailwind v4 class-based dark mode mapping */
+@custom-variant dark (&:where(.dark, .dark *));
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Blue/white visual system shared by the admin and instructor workspaces. */
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-500"] { background-color: #2563eb !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-50"] { background-color: #eff6ff !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-100"] { background-color: #dbeafe !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-200"] { background-color: #bfdbfe !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-300/20"] { background-color: rgb(147 197 253 / 0.22) !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-500/10"] { background-color: rgb(37 99 235 / 0.1) !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-500/15"] { background-color: rgb(37 99 235 / 0.15) !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-orange-950/30"] { background-color: rgb(23 37 84 / 0.3) !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="bg-[#ffead5]"],
+:is(body.admin-shell, body.instructor-shell) [class~="bg-[#fff0df]"],
+:is(body.admin-shell, body.instructor-shell) [class~="bg-[#fff7ef]"] { background-color: #eff6ff !important; }
+
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-300"] { color: #93c5fd !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-400"] { color: #60a5fa !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-500"] { color: #2563eb !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-600"] { color: #2563eb !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-700"] { color: #1d4ed8 !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-800"] { color: #1e40af !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-100"],
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-100/60"],
+:is(body.admin-shell, body.instructor-shell) [class~="text-orange-100/70"] { color: #dbeafe !important; }
+
+:is(body.admin-shell, body.instructor-shell) [class~="border-orange-100"] { border-color: #dbeafe !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="border-orange-200"] { border-color: #bfdbfe !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="border-orange-900/60"] { border-color: rgb(30 58 138 / 0.6) !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="border-[#eee7e1]"],
+:is(body.admin-shell, body.instructor-shell) [class~="border-[#f2ebe5]"],
+:is(body.admin-shell, body.instructor-shell) [class~="border-[#f5eee8]"] { border-color: #e2e8f0 !important; }
+
+:is(body.admin-shell, body.instructor-shell) [class~="hover:bg-orange-50/40"]:hover { background-color: rgb(239 246 255 / 0.7) !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="hover:bg-orange-100"]:hover { background-color: #dbeafe !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="hover:bg-orange-600"]:hover { background-color: #1d4ed8 !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="hover:text-orange-700"]:hover { color: #1d4ed8 !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="hover:text-orange-800"]:hover { color: #1e40af !important; }
+:is(body.admin-shell, body.instructor-shell) .group:hover [class~="group-hover:text-orange-600"] { color: #2563eb !important; }
+
+:is(body.admin-shell, body.instructor-shell) [class~="from-orange-300"] { --tw-gradient-from: #93c5fd !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="from-orange-400"] { --tw-gradient-from: #60a5fa !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="to-orange-500"] { --tw-gradient-to: #2563eb !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="to-orange-600"] { --tw-gradient-to: #1d4ed8 !important; }
+:is(body.admin-shell, body.instructor-shell) [class~="shadow-orange-500/20"],
+:is(body.admin-shell, body.instructor-shell) [class*="rgba(249,115,22"] { box-shadow: 0 8px 25px rgb(37 99 235 / 0.12) !important; }
+
+html.dark :is(body.admin-shell, body.instructor-shell) [class~="dark:text-orange-300"],
+html.dark :is(body.admin-shell, body.instructor-shell) [class~="dark:text-orange-400"] { color: #93c5fd !important; }
+html.dark :is(body.admin-shell, body.instructor-shell) [class~="dark:text-orange-100"],
+html.dark :is(body.admin-shell, body.instructor-shell) [class~="dark:text-orange-100/60"],
+html.dark :is(body.admin-shell, body.instructor-shell) [class~="dark:text-orange-100/70"] { color: #dbeafe !important; }
+html.dark :is(body.admin-shell, body.instructor-shell) [class~="dark:bg-orange-500/10"] { background-color: rgb(37 99 235 / 0.12) !important; }
+html.dark :is(body.admin-shell, body.instructor-shell) [class~="dark:bg-orange-950/30"] { background-color: rgb(23 37 84 / 0.3) !important; }
+
+@layer components {
+    .ui-container {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .ui-section {
+        @apply bg-slate-50 py-16 dark:bg-slate-950;
+    }
+
+    .ui-card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:shadow-md dark:border-slate-700 dark:bg-slate-900;
+    }
+
+    .ui-button-primary {
+        @apply inline-flex items-center justify-center rounded-lg border border-[#0056D2] bg-[#0056D2] px-5 py-2.5 text-sm font-medium text-white transition duration-200 hover:border-[#0046B8] hover:bg-[#0046B8] disabled:cursor-not-allowed disabled:opacity-70;
+    }
+
+    .ui-button-secondary {
+        @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition duration-200 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+    }
+
+    .ui-input {
+        @apply h-[50px] w-full rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition duration-200 hover:border-slate-400 focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2] dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:hover:border-slate-600;
+    }
+
+    .ui-select {
+        @apply h-[50px] w-full appearance-none rounded-lg border border-slate-300 bg-white bg-[length:16px] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-sm text-slate-900 outline-none transition duration-200 hover:border-slate-400 focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2] dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:hover:border-slate-600;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    }
+
+    .ui-badge {
+        @apply inline-flex items-center rounded px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .ui-badge-primary {
+        @apply inline-flex items-center rounded bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#0056D2] dark:bg-blue-950/50 dark:text-blue-300;
+    }
+
+    .ui-badge-success {
+        @apply inline-flex items-center rounded bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300;
+    }
+
+    .ui-alert-error {
+        @apply rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300;
+    }
+
+    .ui-table {
+        @apply w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800;
+    }
+
+    .ui-empty {
+        @apply rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400;
+    }
+
+    .ui-skeleton {
+        @apply animate-pulse rounded bg-slate-200 dark:bg-slate-800;
+    }
+
+    .course-actions {
+        z-index: 1;
+    }
+
+    .course-actions.is-open {
+        z-index: 70;
+    }
+
+    .auth-input {
+        @apply h-[50px] w-full rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition duration-200 hover:border-slate-400 focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2] dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:hover:border-slate-600;
+    }
+
+    .auth-select {
+        @apply h-[50px] w-full appearance-none rounded-lg border border-slate-300 bg-white bg-[length:16px] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 text-sm text-slate-900 outline-none transition duration-200 hover:border-slate-400 focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2] dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:hover:border-slate-600;
+    }
+
+    .auth-btn-primary {
+        @apply inline-flex h-[50px] w-full items-center justify-center rounded-lg border border-[#0056D2] bg-[#0056D2] px-5 py-2.5 text-sm font-medium text-white transition duration-200 hover:border-[#0046B8] hover:bg-[#0046B8] disabled:cursor-not-allowed disabled:opacity-70;
+    }
+
+    .auth-social-btn {
+        @apply inline-flex h-[46px] w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700;
+    }
+
+    /* Scoped ticket form controls: Tailwind preflight resets border-width to 0. */
+    .support-ticket-page {
+        min-width: 0;
+    }
+
+    .support-ticket-page .support-ticket-control {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #111827;
+        border-radius: 0.75rem;
+        background-color: #ffffff;
+        color: #0f172a;
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        outline: none;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .support-ticket-page .support-ticket-control::placeholder {
+        color: #64748b;
+    }
+
+    .support-ticket-page .support-ticket-control:hover {
+        border-color: #334155;
+    }
+
+    .support-ticket-page .support-ticket-control:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgb(79 70 229 / 18%);
+    }
+
+    .support-ticket-page .support-ticket-control:focus-visible {
+        outline: 2px solid #4f46e5;
+        outline-offset: 2px;
+    }
+
+    .support-ticket-page select.support-ticket-control {
+        min-height: 3rem;
+        padding-right: 2.75rem;
+    }
+
+    .support-ticket-page textarea.support-ticket-control {
+        min-height: 13.75rem;
+        resize: vertical;
+    }
+
+    .support-ticket-page input[type='file'].support-ticket-control {
+        min-height: 3rem;
+        padding: 0.625rem 0.75rem;
+    }
+
+    .support-ticket-page input[type='file'].support-ticket-control::file-selector-button {
+        margin-right: 0.75rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #eef2ff;
+        color: #3730a3;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .support-ticket-page input[type='file'].support-ticket-control::file-selector-button:hover {
+        background: #e0e7ff;
+    }
+
+    .public-nav-dropdown {
+        transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
+    }
+
+    /* Keeps the trigger and its absolute dropdown inside one continuous hover region. */
+    .public-nav-group--open::after {
+        position: absolute;
+        top: 100%;
+        right: -0.5rem;
+        left: -0.5rem;
+        z-index: 40;
+        height: 15rem;
+        content: '';
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .public-nav-dropdown {
+            transition: none;
+        }
+    }
+}
+
+.toast-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 60;
+    display: flex;
+    width: min(360px, calc(100vw - 32px));
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.app-toast {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 20px;
+    align-items: start;
+    gap: 10px;
+    min-width: 0;
+    border: 1px solid #e2e8f0;
+    border-left-width: 3px;
+    border-radius: 10px;
+    background: #fff;
+    padding: 12px 14px;
+    color: #334155;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    pointer-events: auto;
+    animation: app-toast-enter 200ms ease-out both;
+}
+
+.app-toast--success {
+    border-left-color: #10b981;
+}
+
+.app-toast--error {
+    border-left-color: #ef4444;
+}
+
+.app-toast--warning {
+    border-left-color: #f59e0b;
+}
+
+.app-toast--info {
+    border-left-color: #2563eb;
+}
+
+.app-toast__icon {
+    display: flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-toast__icon svg,
+.app-toast__close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.app-toast--success .app-toast__icon {
+    color: #059669;
+}
+
+.app-toast--error .app-toast__icon {
+    color: #dc2626;
+}
+
+.app-toast--warning .app-toast__icon {
+    color: #d97706;
+}
+
+.app-toast--info .app-toast__icon {
+    color: #2563eb;
+}
+
+.app-toast__message {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.app-toast__close {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    padding: 0;
+    color: #64748b;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.app-toast__close:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.app-toast__close:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.app-toast--dismissing {
+    pointer-events: none;
+    animation: app-toast-exit 200ms ease-in both;
+}
+
+.dark .app-toast {
+    border-color: #334155;
+    background: #0f172a;
+    color: #e2e8f0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.dark .app-toast--success {
+    border-left-color: #10b981;
+}
+
+.dark .app-toast--error {
+    border-left-color: #ef4444;
+}
+
+.dark .app-toast--warning {
+    border-left-color: #f59e0b;
+}
+
+.dark .app-toast--info {
+    border-left-color: #3b82f6;
+}
+
+.dark .app-toast__close {
+    color: #94a3b8;
+}
+
+.dark .app-toast__close:hover {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+@keyframes app-toast-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes app-toast-exit {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+@media (max-width: 639px) {
+    .toast-container {
+        top: 76px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-toast,
+    .app-toast--dismissing {
+        animation: none;
+    }
+}
+
+/* Instructor dashboard dark theme. The scope keeps admin, student and public pages unchanged. */
+html.dark body.instructor-shell {
+    --instructor-page: #0f172a;
+    --instructor-sidebar: #0b1220;
+    --instructor-surface: #111827;
+    --instructor-surface-raised: #172033;
+    --instructor-surface-muted: #1e293b;
+    --instructor-border: #273449;
+    --instructor-border-strong: #334155;
+    --instructor-text: #f8fafc;
+    --instructor-text-secondary: #cbd5e1;
+    --instructor-text-muted: #94a3b8;
+    --instructor-input: #0f172a;
+    --instructor-hover: #1e293b;
+    --instructor-focus: #34d399;
+
+    background-color: var(--instructor-page) !important;
+    color: var(--instructor-text);
+    color-scheme: dark;
+}
+
+html.dark body.instructor-shell > div,
+html.dark body.instructor-shell main {
+    background-color: var(--instructor-page) !important;
+}
+
+html.dark body.instructor-shell aside {
+    background-color: var(--instructor-sidebar) !important;
+    border-color: rgb(148 163 184 / 0.12) !important;
+}
+
+html.dark body.instructor-shell header,
+html.dark body.instructor-shell nav.lg\:hidden {
+    background-color: var(--instructor-surface) !important;
+    border-color: var(--instructor-border) !important;
+    box-shadow: 0 1px 0 rgb(2 6 23 / 0.35) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-white"],
+html.dark body.instructor-shell [class~="bg-white/50"],
+html.dark body.instructor-shell [class~="bg-white/80"],
+html.dark body.instructor-shell [class~="bg-white/90"],
+html.dark body.instructor-shell [class~="bg-white/95"] {
+    background-color: var(--instructor-surface) !important;
+}
+
+html.dark body.instructor-shell aside [class~="bg-white/[0.04]"] {
+    background-color: rgb(255 255 255 / 0.04) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-slate-50"],
+html.dark body.instructor-shell [class~="bg-slate-50/50"],
+html.dark body.instructor-shell [class~="bg-slate-100"],
+html.dark body.instructor-shell [class~="bg-gray-50"],
+html.dark body.instructor-shell [class~="bg-gray-100"],
+html.dark body.instructor-shell [class~="bg-zinc-100"] {
+    background-color: var(--instructor-surface-raised) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-slate-200"] {
+    background-color: var(--instructor-border) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-emerald-50"],
+html.dark body.instructor-shell [class~="bg-emerald-100"],
+html.dark body.instructor-shell [class~="bg-emerald-100/60"] {
+    background-color: rgb(16 185 129 / 0.12) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-amber-50"],
+html.dark body.instructor-shell [class~="bg-amber-100"],
+html.dark body.instructor-shell [class~="bg-amber-50/50"],
+html.dark body.instructor-shell [class~="bg-amber-100/60"] {
+    background-color: rgb(245 158 11 / 0.12) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-blue-50"],
+html.dark body.instructor-shell [class~="bg-indigo-50"],
+html.dark body.instructor-shell [class~="bg-violet-50"],
+html.dark body.instructor-shell [class~="bg-blue-50/40"] {
+    background-color: rgb(59 130 246 / 0.12) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-rose-50"],
+html.dark body.instructor-shell [class~="bg-red-50"] {
+    background-color: rgb(244 63 94 / 0.12) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-orange-50"] {
+    background-color: rgb(249 115 22 / 0.12) !important;
+}
+
+html.dark body.instructor-shell [class~="bg-purple-50"] {
+    background-color: rgb(168 85 247 / 0.12) !important;
+}
+
+html.dark body.instructor-shell [class~="text-slate-950"],
+html.dark body.instructor-shell [class~="text-slate-900"],
+html.dark body.instructor-shell [class~="text-gray-950"],
+html.dark body.instructor-shell [class~="text-gray-900"] {
+    color: var(--instructor-text) !important;
+}
+
+html.dark body.instructor-shell [class~="text-slate-800"],
+html.dark body.instructor-shell [class~="text-slate-700"],
+html.dark body.instructor-shell [class~="text-gray-800"],
+html.dark body.instructor-shell [class~="text-gray-700"],
+html.dark body.instructor-shell [class~="text-zinc-700"],
+html.dark body.instructor-shell [class~="text-zinc-800"] {
+    color: var(--instructor-text-secondary) !important;
+}
+
+html.dark body.instructor-shell [class~="text-slate-600"],
+html.dark body.instructor-shell [class~="text-slate-500"],
+html.dark body.instructor-shell [class~="text-gray-600"],
+html.dark body.instructor-shell [class~="text-gray-500"],
+html.dark body.instructor-shell [class~="text-zinc-500"] {
+    color: var(--instructor-text-muted) !important;
+}
+
+html.dark body.instructor-shell [class~="text-emerald-700"],
+html.dark body.instructor-shell [class~="text-emerald-800"],
+html.dark body.instructor-shell [class~="text-emerald-900"] {
+    color: #6ee7b7 !important;
+}
+
+html.dark body.instructor-shell [class~="text-amber-700"],
+html.dark body.instructor-shell [class~="text-amber-800"],
+html.dark body.instructor-shell [class~="text-amber-900"] {
+    color: #fcd34d !important;
+}
+
+html.dark body.instructor-shell [class~="text-blue-700"],
+html.dark body.instructor-shell [class~="text-indigo-700"],
+html.dark body.instructor-shell [class~="text-violet-700"] {
+    color: #93c5fd !important;
+}
+
+html.dark body.instructor-shell [class~="text-rose-700"],
+html.dark body.instructor-shell [class~="text-red-700"],
+html.dark body.instructor-shell [class~="text-rose-800"],
+html.dark body.instructor-shell [class~="text-red-800"] {
+    color: #fda4af !important;
+}
+
+html.dark body.instructor-shell [class~="text-orange-700"] {
+    color: #fdba74 !important;
+}
+
+html.dark body.instructor-shell [class~="text-purple-700"] {
+    color: #d8b4fe !important;
+}
+
+html.dark body.instructor-shell [class~="border-slate-100"],
+html.dark body.instructor-shell [class~="border-slate-200"],
+html.dark body.instructor-shell [class~="border-slate-300"],
+html.dark body.instructor-shell [class~="border-gray-200"],
+html.dark body.instructor-shell [class~="border-zinc-200"] {
+    border-color: var(--instructor-border) !important;
+}
+
+html.dark body.instructor-shell [class~="border-emerald-200"],
+html.dark body.instructor-shell [class~="border-emerald-100"] {
+    border-color: rgb(16 185 129 / 0.38) !important;
+}
+
+html.dark body.instructor-shell [class~="border-amber-200"],
+html.dark body.instructor-shell [class~="border-amber-100"] {
+    border-color: rgb(245 158 11 / 0.38) !important;
+}
+
+html.dark body.instructor-shell [class~="border-rose-200"],
+html.dark body.instructor-shell [class~="border-red-200"],
+html.dark body.instructor-shell [class~="border-rose-100"] {
+    border-color: rgb(244 63 94 / 0.38) !important;
+}
+
+html.dark body.instructor-shell [class~="border-orange-200"] {
+    border-color: rgb(249 115 22 / 0.38) !important;
+}
+
+html.dark body.instructor-shell [class~="border-purple-100"] {
+    border-color: rgb(168 85 247 / 0.38) !important;
+}
+
+html.dark body.instructor-shell [class~="hover:bg-white"]:hover,
+html.dark body.instructor-shell [class~="hover:bg-slate-50"]:hover,
+html.dark body.instructor-shell [class~="hover:bg-slate-100"]:hover {
+    background-color: var(--instructor-hover) !important;
+}
+
+html.dark body.instructor-shell table {
+    background-color: var(--instructor-surface) !important;
+    color: var(--instructor-text-secondary);
+}
+
+html.dark body.instructor-shell table thead {
+    background-color: var(--instructor-surface-raised) !important;
+    border-color: var(--instructor-border) !important;
+}
+
+html.dark body.instructor-shell table tbody tr:hover {
+    background-color: var(--instructor-hover) !important;
+}
+
+html.dark body.instructor-shell [class~="divide-slate-100"] > :not(:last-child),
+html.dark body.instructor-shell [class~="divide-slate-200"] > :not(:last-child),
+html.dark body.instructor-shell [class~="divide-slate-800"] > :not(:last-child) {
+    border-color: var(--instructor-border) !important;
+}
+
+html.dark body.instructor-shell input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html.dark body.instructor-shell textarea,
+html.dark body.instructor-shell select,
+html.dark body.instructor-shell .support-ticket-control {
+    border-color: var(--instructor-border-strong) !important;
+    background-color: var(--instructor-input) !important;
+    color: var(--instructor-text) !important;
+    color-scheme: dark;
+}
+
+html.dark body.instructor-shell input::placeholder,
+html.dark body.instructor-shell textarea::placeholder,
+html.dark body.instructor-shell .support-ticket-control::placeholder {
+    color: var(--instructor-text-muted) !important;
+    opacity: 1;
+}
+
+html.dark body.instructor-shell select option,
+html.dark body.instructor-shell select optgroup {
+    background-color: var(--instructor-input) !important;
+    color: var(--instructor-text) !important;
+}
+
+html.dark body.instructor-shell input[type="checkbox"],
+html.dark body.instructor-shell input[type="radio"] {
+    accent-color: var(--instructor-focus);
+    color-scheme: dark;
+}
+
+html.dark body.instructor-shell input[type="file"] {
+    background-color: var(--instructor-input) !important;
+    color: var(--instructor-text-secondary) !important;
+}
+
+html.dark body.instructor-shell input[type="file"]::file-selector-button,
+html.dark body.instructor-shell .support-ticket-control::file-selector-button {
+    border-right: 1px solid var(--instructor-border-strong);
+    background: var(--instructor-surface-muted) !important;
+    color: var(--instructor-text) !important;
+}
+
+html.dark body.instructor-shell input:focus-visible,
+html.dark body.instructor-shell textarea:focus-visible,
+html.dark body.instructor-shell select:focus-visible,
+html.dark body.instructor-shell a:focus-visible,
+html.dark body.instructor-shell button:focus-visible,
+html.dark body.instructor-shell [role="button"]:focus-visible {
+    outline: 2px solid var(--instructor-focus) !important;
+    outline-offset: 2px;
+}
+
+html.dark body.instructor-shell input:-webkit-autofill,
+html.dark body.instructor-shell textarea:-webkit-autofill,
+html.dark body.instructor-shell select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--instructor-input) inset !important;
+    -webkit-text-fill-color: var(--instructor-text) !important;
+    caret-color: var(--instructor-text);
+}
+
+html.dark body.instructor-shell hr {
+    border-color: var(--instructor-border) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.dark body.instructor-shell *,
+    html.dark body.instructor-shell *::before,
+    html.dark body.instructor-shell *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Admin dark theme. Light mode remains entirely driven by the existing utilities. */
+html.dark body.admin-shell {
+    --admin-page-bg: #0b1220;
+    --admin-sidebar-bg: #070d19;
+    --admin-header-bg: #111827;
+    --admin-surface: #111827;
+    --admin-surface-raised: #182235;
+    --admin-surface-muted: #1e293b;
+    --admin-border: #273449;
+    --admin-border-strong: #3a4961;
+    --admin-text-primary: #f8fafc;
+    --admin-text-secondary: #d5dce8;
+    --admin-text-muted: #9aa9bd;
+    --admin-input-bg: #0d1525;
+    --admin-hover-bg: #1b283c;
+    --admin-focus: #fb7185;
+
+    background-color: var(--admin-page-bg) !important;
+    color: var(--admin-text-primary);
+    color-scheme: dark;
+}
+
+html.dark body.admin-shell > div,
+html.dark body.admin-shell main {
+    background-color: var(--admin-page-bg) !important;
+}
+
+/* ==========================================================================
+   ADMIN SIDEBAR DARK THEME (Light & Dark modes)
+   Strictly scoped to body.admin-shell aside to ensure Instructor sidebar
+   remains 100% untouched.
+   ========================================================================== */
+
+body.admin-shell aside {
+    background-color: #0f172a !important;
+    border-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.admin-shell aside > div:first-child {
+    border-bottom-color: #1e293b !important;
+}
+
+body.admin-shell aside > div:first-child .text-slate-950 {
+    color: #ffffff !important;
+}
+
+body.admin-shell aside > div:first-child .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+/* Nav Menu Default */
+body.admin-shell aside nav button[type="button"],
+body.admin-shell aside nav a {
+    color: #cbd5e1 !important;
+}
+
+body.admin-shell aside nav button[type="button"] span:first-child,
+body.admin-shell aside nav a span:first-child,
+body.admin-shell aside nav button[type="button"] svg,
+body.admin-shell aside nav a svg {
+    color: #94a3b8 !important;
+}
+
+body.admin-shell aside nav button[type="button"] > svg:last-child {
+    color: #64748b !important;
+}
+
+/* Nav Menu Hover */
+body.admin-shell aside nav button[type="button"]:hover,
+body.admin-shell aside nav a:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+body.admin-shell aside nav button[type="button"]:hover span:first-child,
+body.admin-shell aside nav a:hover span:first-child,
+body.admin-shell aside nav button[type="button"]:hover svg,
+body.admin-shell aside nav a:hover svg {
+    color: #ffffff !important;
+}
+
+/* Parent Group Active */
+body.admin-shell aside nav button[type="button"].bg-blue-50,
+body.admin-shell aside nav button[type="button"][class*="bg-blue-50"] {
+    background-color: rgba(37, 99, 235, 0.15) !important;
+    color: #93c5fd !important;
+}
+
+body.admin-shell aside nav button[type="button"].bg-blue-50 span:first-child,
+body.admin-shell aside nav button[type="button"].bg-blue-50 svg,
+body.admin-shell aside nav button[type="button"][class*="bg-blue-50"] span:first-child,
+body.admin-shell aside nav button[type="button"][class*="bg-blue-50"] svg {
+    color: #60a5fa !important;
+}
+
+/* Active Leaf Menu Item */
+body.admin-shell aside nav a.bg-blue-600,
+body.admin-shell aside nav a[class*="bg-blue-600"] {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+}
+
+body.admin-shell aside nav a.bg-blue-600 span:first-child,
+body.admin-shell aside nav a.bg-blue-600 svg,
+body.admin-shell aside nav a[class*="bg-blue-600"] span:first-child,
+body.admin-shell aside nav a[class*="bg-blue-600"] svg {
+    color: #ffffff !important;
+}
+
+/* User Footer Area */
+body.admin-shell aside > div:last-child {
+    border-top-color: #1e293b !important;
+}
+
+body.admin-shell aside > div:last-child > div:first-child {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.admin-shell aside > div:last-child .text-slate-800 {
+    color: #ffffff !important;
+}
+
+body.admin-shell aside > div:last-child .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+body.admin-shell aside > div:last-child button[type="submit"] {
+    color: #cbd5e1 !important;
+}
+
+body.admin-shell aside > div:last-child button[type="submit"] svg {
+    color: #94a3b8 !important;
+}
+
+body.admin-shell aside > div:last-child button[type="submit"]:hover {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    color: #fca5a5 !important;
+}
+
+body.admin-shell aside > div:last-child button[type="submit"]:hover svg {
+    color: #ef4444 !important;
+}
+
+html.dark body.admin-shell header,
+html.dark body.admin-shell nav.lg\:hidden {
+    background-color: rgb(17 24 39 / 0.96) !important;
+    border-color: var(--admin-border) !important;
+    box-shadow: 0 1px 0 rgb(2 6 23 / 0.5) !important;
+}
+
+html.dark body.admin-shell [class~="bg-white"],
+html.dark body.admin-shell [class~="bg-white/50"],
+html.dark body.admin-shell [class~="bg-white/80"],
+html.dark body.admin-shell [class~="bg-white/90"],
+html.dark body.admin-shell [class~="bg-white/95"] {
+    background-color: var(--admin-surface) !important;
+}
+
+html.dark body.admin-shell aside [class~="bg-white/[0.04]"] {
+    background-color: rgb(255 255 255 / 0.04) !important;
+}
+
+html.dark body.admin-shell [class~="bg-slate-50"],
+html.dark body.admin-shell [class~="bg-slate-50/40"],
+html.dark body.admin-shell [class~="bg-slate-50/50"],
+html.dark body.admin-shell [class~="bg-slate-50/70"],
+html.dark body.admin-shell [class~="bg-slate-50/80"],
+html.dark body.admin-shell [class~="bg-slate-100"],
+html.dark body.admin-shell [class~="bg-gray-50"],
+html.dark body.admin-shell [class~="bg-gray-100"],
+html.dark body.admin-shell [class~="bg-zinc-100"] {
+    background-color: var(--admin-surface-raised) !important;
+}
+
+html.dark body.admin-shell [class~="bg-slate-200"],
+html.dark body.admin-shell [class~="bg-slate-300"] {
+    background-color: var(--admin-border-strong) !important;
+}
+
+html.dark body.admin-shell [class~="bg-emerald-50"],
+html.dark body.admin-shell [class~="bg-emerald-50/90"],
+html.dark body.admin-shell [class~="bg-emerald-100"],
+html.dark body.admin-shell [class~="bg-emerald-100/70"] {
+    background-color: rgb(16 185 129 / 0.14) !important;
+}
+
+html.dark body.admin-shell [class~="bg-amber-50"],
+html.dark body.admin-shell [class~="bg-amber-100"] {
+    background-color: rgb(245 158 11 / 0.14) !important;
+}
+
+html.dark body.admin-shell [class~="bg-blue-50"],
+html.dark body.admin-shell [class~="bg-blue-50/50"],
+html.dark body.admin-shell [class~="bg-blue-100"],
+html.dark body.admin-shell [class~="bg-indigo-50"],
+html.dark body.admin-shell [class~="bg-indigo-100"],
+html.dark body.admin-shell [class~="bg-indigo-200"],
+html.dark body.admin-shell [class~="bg-violet-50"],
+html.dark body.admin-shell [class~="bg-violet-50/50"],
+html.dark body.admin-shell [class~="bg-violet-100"],
+html.dark body.admin-shell [class~="bg-violet-200"],
+html.dark body.admin-shell [class~="bg-sky-50"] {
+    background-color: rgb(59 130 246 / 0.14) !important;
+}
+
+html.dark body.admin-shell [class~="bg-rose-50"],
+html.dark body.admin-shell [class~="bg-rose-50/20"],
+html.dark body.admin-shell [class~="bg-rose-50/30"],
+html.dark body.admin-shell [class~="bg-rose-50/40"],
+html.dark body.admin-shell [class~="bg-rose-50/50"],
+html.dark body.admin-shell [class~="bg-rose-50/90"],
+html.dark body.admin-shell [class~="bg-rose-100"],
+html.dark body.admin-shell [class~="bg-red-50"],
+html.dark body.admin-shell [class~="bg-red-100"] {
+    background-color: rgb(244 63 94 / 0.14) !important;
+}
+
+html.dark body.admin-shell [class~="bg-orange-100"] {
+    background-color: rgb(249 115 22 / 0.14) !important;
+}
+
+html.dark body.admin-shell [class~="text-slate-950"],
+html.dark body.admin-shell [class~="text-slate-900"],
+html.dark body.admin-shell [class~="text-gray-950"],
+html.dark body.admin-shell [class~="text-gray-900"] {
+    color: var(--admin-text-primary) !important;
+}
+
+html.dark body.admin-shell [class~="text-slate-800"],
+html.dark body.admin-shell [class~="text-slate-700"],
+html.dark body.admin-shell [class~="text-gray-800"],
+html.dark body.admin-shell [class~="text-gray-700"],
+html.dark body.admin-shell [class~="text-zinc-800"],
+html.dark body.admin-shell [class~="text-zinc-700"] {
+    color: var(--admin-text-secondary) !important;
+}
+
+html.dark body.admin-shell [class~="text-slate-600"],
+html.dark body.admin-shell [class~="text-slate-500"],
+html.dark body.admin-shell [class~="text-slate-400"],
+html.dark body.admin-shell [class~="text-gray-600"],
+html.dark body.admin-shell [class~="text-gray-500"],
+html.dark body.admin-shell [class~="text-zinc-500"] {
+    color: var(--admin-text-muted) !important;
+}
+
+html.dark body.admin-shell [class~="text-[#0056D2]"] {
+    color: #93c5fd !important;
+}
+
+html.dark body.admin-shell [class~="text-emerald-600"],
+html.dark body.admin-shell [class~="text-emerald-700"],
+html.dark body.admin-shell [class~="text-emerald-800"],
+html.dark body.admin-shell [class~="text-emerald-900"] {
+    color: #6ee7b7 !important;
+}
+
+html.dark body.admin-shell [class~="text-amber-600"],
+html.dark body.admin-shell [class~="text-amber-700"],
+html.dark body.admin-shell [class~="text-amber-800"],
+html.dark body.admin-shell [class~="text-amber-900"] {
+    color: #fcd34d !important;
+}
+
+html.dark body.admin-shell [class~="text-blue-600"],
+html.dark body.admin-shell [class~="text-blue-700"],
+html.dark body.admin-shell [class~="text-blue-800"],
+html.dark body.admin-shell [class~="text-indigo-600"],
+html.dark body.admin-shell [class~="text-indigo-700"],
+html.dark body.admin-shell [class~="text-violet-600"],
+html.dark body.admin-shell [class~="text-violet-700"],
+html.dark body.admin-shell [class~="text-violet-800"],
+html.dark body.admin-shell [class~="text-sky-700"] {
+    color: #93c5fd !important;
+}
+
+html.dark body.admin-shell [class~="text-rose-600"],
+html.dark body.admin-shell [class~="text-rose-700"],
+html.dark body.admin-shell [class~="text-rose-800"],
+html.dark body.admin-shell [class~="text-rose-900"],
+html.dark body.admin-shell [class~="text-red-600"],
+html.dark body.admin-shell [class~="text-red-700"],
+html.dark body.admin-shell [class~="text-red-800"] {
+    color: #fda4af !important;
+}
+
+html.dark body.admin-shell [class~="text-orange-700"] {
+    color: #fdba74 !important;
+}
+
+html.dark body.admin-shell [class~="border-slate-100"],
+html.dark body.admin-shell [class~="border-slate-200"],
+html.dark body.admin-shell [class~="border-slate-200/90"],
+html.dark body.admin-shell [class~="border-slate-300"],
+html.dark body.admin-shell [class~="border-slate-400"],
+html.dark body.admin-shell [class~="border-gray-200"],
+html.dark body.admin-shell [class~="border-zinc-200"],
+html.dark body.admin-shell [class~="border-black"] {
+    border-color: var(--admin-border) !important;
+}
+
+html.dark body.admin-shell [class~="border-emerald-100"],
+html.dark body.admin-shell [class~="border-emerald-200"],
+html.dark body.admin-shell [class~="border-emerald-300"] {
+    border-color: rgb(16 185 129 / 0.4) !important;
+}
+
+html.dark body.admin-shell [class~="border-amber-100"],
+html.dark body.admin-shell [class~="border-amber-200"],
+html.dark body.admin-shell [class~="border-amber-300"] {
+    border-color: rgb(245 158 11 / 0.4) !important;
+}
+
+html.dark body.admin-shell [class~="border-blue-300"],
+html.dark body.admin-shell [class~="border-indigo-100"],
+html.dark body.admin-shell [class~="border-indigo-200"],
+html.dark body.admin-shell [class~="border-indigo-300"],
+html.dark body.admin-shell [class~="border-sky-200"],
+html.dark body.admin-shell [class~="border-violet-100"],
+html.dark body.admin-shell [class~="border-violet-200"] {
+    border-color: rgb(59 130 246 / 0.4) !important;
+}
+
+html.dark body.admin-shell [class~="border-rose-100"],
+html.dark body.admin-shell [class~="border-rose-200"],
+html.dark body.admin-shell [class~="border-rose-200/60"],
+html.dark body.admin-shell [class~="border-rose-300"],
+html.dark body.admin-shell [class~="border-red-200"] {
+    border-color: rgb(244 63 94 / 0.4) !important;
+}
+
+html.dark body.admin-shell [class~="divide-slate-100"] > :not(:last-child),
+html.dark body.admin-shell [class~="divide-slate-200"] > :not(:last-child),
+html.dark body.admin-shell [class~="divide-slate-800"] > :not(:last-child) {
+    border-color: var(--admin-border) !important;
+}
+
+html.dark body.admin-shell [class~="ring-slate-50"],
+html.dark body.admin-shell [class~="ring-slate-100"],
+html.dark body.admin-shell [class~="ring-slate-200"] {
+    --tw-ring-color: var(--admin-surface-raised) !important;
+}
+
+html.dark body.admin-shell [class~="hover:bg-white"]:hover,
+html.dark body.admin-shell [class~="hover:bg-slate-50"]:hover,
+html.dark body.admin-shell [class~="hover:bg-slate-100"]:hover {
+    background-color: var(--admin-hover-bg) !important;
+}
+
+html.dark body.admin-shell [class~="hover:bg-emerald-100"]:hover,
+html.dark body.admin-shell [class~="hover:bg-emerald-200/80"]:hover {
+    background-color: rgb(16 185 129 / 0.22) !important;
+}
+
+html.dark body.admin-shell [class~="hover:bg-rose-50"]:hover,
+html.dark body.admin-shell [class~="hover:bg-rose-100"]:hover {
+    background-color: rgb(244 63 94 / 0.22) !important;
+}
+
+html.dark body.admin-shell table {
+    background-color: var(--admin-surface) !important;
+    color: var(--admin-text-secondary);
+}
+
+html.dark body.admin-shell table thead {
+    background-color: var(--admin-surface-raised) !important;
+    border-color: var(--admin-border) !important;
+}
+
+html.dark body.admin-shell table tbody tr {
+    border-color: var(--admin-border) !important;
+}
+
+html.dark body.admin-shell table tbody tr:hover {
+    background-color: var(--admin-hover-bg) !important;
+}
+
+html.dark body.admin-shell input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html.dark body.admin-shell textarea,
+html.dark body.admin-shell select,
+html.dark body.admin-shell .support-ticket-control {
+    border-color: var(--admin-border-strong) !important;
+    background-color: var(--admin-input-bg) !important;
+    color: var(--admin-text-primary) !important;
+    color-scheme: dark;
+}
+
+html.dark body.admin-shell input::placeholder,
+html.dark body.admin-shell textarea::placeholder,
+html.dark body.admin-shell .support-ticket-control::placeholder {
+    color: var(--admin-text-muted) !important;
+    opacity: 1;
+}
+
+html.dark body.admin-shell select option,
+html.dark body.admin-shell select optgroup {
+    background-color: var(--admin-input-bg) !important;
+    color: var(--admin-text-primary) !important;
+}
+
+html.dark body.admin-shell input[type="checkbox"],
+html.dark body.admin-shell input[type="radio"] {
+    accent-color: var(--admin-focus);
+    color-scheme: dark;
+}
+
+html.dark body.admin-shell input[type="file"] {
+    background-color: var(--admin-input-bg) !important;
+    color: var(--admin-text-secondary) !important;
+}
+
+html.dark body.admin-shell input[type="file"]::file-selector-button,
+html.dark body.admin-shell .support-ticket-control::file-selector-button {
+    border-right: 1px solid var(--admin-border-strong);
+    background: var(--admin-surface-muted) !important;
+    color: var(--admin-text-primary) !important;
+}
+
+html.dark body.admin-shell :disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+html.dark body.admin-shell input:focus-visible,
+html.dark body.admin-shell textarea:focus-visible,
+html.dark body.admin-shell select:focus-visible,
+html.dark body.admin-shell a:focus-visible,
+html.dark body.admin-shell button:focus-visible,
+html.dark body.admin-shell [role="button"]:focus-visible {
+    outline: 2px solid var(--admin-focus) !important;
+    outline-offset: 2px;
+}
+
+html.dark body.admin-shell input:-webkit-autofill,
+html.dark body.admin-shell textarea:-webkit-autofill,
+html.dark body.admin-shell select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--admin-input-bg) inset !important;
+    -webkit-text-fill-color: var(--admin-text-primary) !important;
+    caret-color: var(--admin-text-primary);
+}
+
+html.dark body.admin-shell hr {
+    border-color: var(--admin-border) !important;
+}
+
+html.dark body.admin-shell .admin-dashboard .admin-dashboard-scrollbar {
+    scrollbar-color: var(--admin-border-strong) transparent;
+}
+
+html.dark body.admin-shell .admin-dashboard .admin-dashboard-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--admin-border-strong);
+}
+
+html.dark body.admin-shell .admin-dashboard .admin-dashboard-progress,
+html.dark body.admin-shell .admin-dashboard .admin-dashboard-progress::-webkit-progress-bar {
+    background: var(--admin-surface-muted);
+}
+
+html.dark body.admin-shell .role-management-page {
+    --role-bg: transparent;
+    --role-card: var(--admin-surface);
+    --role-card-soft: var(--admin-surface-raised);
+    --role-border: var(--admin-border);
+    --role-border-soft: var(--admin-border);
+    --role-text: var(--admin-text-primary);
+    --role-muted: var(--admin-text-muted);
+    --role-primary: #fb7185;
+    --role-primary-hover: #fda4af;
+    --role-danger: #fb7185;
+    --role-danger-soft: rgb(244 63 94 / 0.14);
+}
+
+html.dark body.admin-shell ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html.dark body.admin-shell ::-webkit-scrollbar-track {
+    background: var(--admin-page-bg);
+}
+
+html.dark body.admin-shell ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--admin-page-bg);
+    border-radius: 9999px;
+    background: var(--admin-border-strong);
+}
+
+html.dark body.admin-shell ::-webkit-scrollbar-thumb:hover {
+    background: #53647e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.dark body.admin-shell *,
+    html.dark body.admin-shell *::before,
+    html.dark body.admin-shell *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+@keyframes authFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-auth-fade-in {
+    animation: authFadeIn 0.2s ease-out forwards;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection and scrollbar styles */
+::selection {
+    background-color: rgb(0 86 210);
+    color: white;
+}
+
+/* AI Chat Custom Scrollbar */
+.chat-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+    background: rgb(203 213 225);
+    border-radius: 9999px;
+}
+.dark .chat-scroll::-webkit-scrollbar-thumb {
+    background: rgb(75 85 99);
+}
+
+/* Learning player (Udemy-style) */
+.learning-player-body {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.learning-player .learning-player-body {
+    min-height: calc(100vh - 3.5rem);
+}
+
+.learning-main {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.learning-sidebar {
+    width: 100%;
+    max-width: 400px;
+}
+
+@media (min-width: 1024px) {
+    .learning-sidebar {
+        width: 380px;
+        flex-shrink: 0;
+    }
+
+    .learning-sidebar.learning-sidebar--closed {
+        display: none;
+    }
+
+    .learning-main--expanded {
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 1023px) {
+    .learning-sidebar {
+        transform: translateX(0);
+    }
+
+    .learning-sidebar.learning-sidebar--closed {
+        transform: translateX(100%);
+    }
+}
+
+/* Role & Permission admin module */
+.role-management-page {
+    --role-bg: transparent;
+    --role-card: #ffffff;
+    --role-card-soft: #f8fafc;
+    --role-border: #e2e8f0;
+    --role-border-soft: #f1f5f9;
+    --role-text: #0f172a;
+    --role-muted: #64748b;
+    --role-primary: #e11d48;
+    --role-primary-hover: #be123c;
+    --role-danger: #dc2626;
+    --role-danger-soft: #fef2f2;
+    min-height: calc(100vh - 4rem);
+    margin: -1rem;
+    padding: 1.5rem;
+    background: var(--role-bg);
+    color: var(--role-text);
+}
+
+.role-management-page * {
+    box-sizing: border-box;
+}
+
+.role-management-page svg {
+    max-width: 1.25rem;
+    max-height: 1.25rem;
+    flex: 0 0 auto;
+}
+
+.role-management-page a,
+.role-management-page button,
+.role-management-page input,
+.role-management-page textarea {
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.role-management-page .role-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.role-management-page .role-page-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 750;
+    line-height: 1.2;
+    color: var(--role-text);
+}
+
+.role-management-page .role-page-breadcrumb {
+    margin: 0.35rem 0 0;
+    color: var(--role-muted);
+    font-size: 0.875rem;
+}
+
+.role-management-page .role-card {
+    border: 1px solid var(--role-border);
+    border-radius: 12px;
+    background: var(--role-card);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.role-management-page .role-info-card {
+    margin-bottom: 1.25rem;
+}
+
+.role-management-page .role-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--role-border);
+}
+
+.role-management-page .role-card-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: var(--role-text);
+}
+
+.role-management-page .role-card-header p {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: var(--role-muted);
+}
+
+.role-management-page .role-card-total,
+.role-management-page .role-selected-count {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+    border-radius: 8px;
+    background: var(--role-card-soft);
+    padding: 0.35rem 0.75rem;
+    color: var(--role-primary);
+    font-size: 0.8125rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.role-management-page .role-btn {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 750;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.role-management-page .role-btn svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: 0 0 auto;
+}
+
+.role-management-page .role-btn-primary {
+    border-color: var(--role-primary);
+    background: var(--role-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(225, 29, 72, 0.25);
+}
+
+.role-management-page .role-btn-primary:hover {
+    background: var(--role-primary-hover);
+    border-color: var(--role-primary-hover);
+    color: #ffffff;
+}
+
+.role-management-page .role-btn-secondary,
+.role-management-page .role-btn-ghost {
+    border-color: var(--role-border);
+    background: var(--role-card-soft);
+    color: var(--role-text);
+}
+
+.role-management-page .role-btn-secondary:hover,
+.role-management-page .role-btn-ghost:hover {
+    border-color: rgba(201, 154, 61, 0.55);
+    color: var(--role-primary-hover);
+}
+
+.role-management-page .role-btn-ghost {
+    background: transparent;
+}
+
+.role-management-page .role-table-wrap {
+    width: 100%;
+}
+
+.role-management-page .role-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    color: var(--role-text);
+}
+
+.role-management-page .role-table th,
+.role-management-page .role-table td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--role-border-soft);
+    vertical-align: middle;
+}
+
+.role-management-page .role-table th {
+    color: var(--role-muted);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.role-management-page .role-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.role-management-page .role-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.role-management-page .role-name-cell {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.role-management-page .role-name {
+    color: var(--role-text);
+    font-weight: 800;
+}
+
+.role-management-page .role-description {
+    flex-basis: 100%;
+    color: var(--role-muted);
+    font-size: 0.8125rem;
+}
+
+.role-management-page .role-system-badge,
+.role-management-page .role-count-badge,
+.role-management-page .role-code {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.role-management-page .role-system-badge {
+    background: #fff7df;
+    color: var(--role-primary-hover);
+}
+
+.role-management-page .role-count-badge,
+.role-management-page .role-code {
+    background: var(--role-card-soft);
+    color: #334155;
+}
+
+.role-management-page .role-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.role-management-page .role-link {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.role-management-page .role-link-edit {
+    color: var(--role-primary);
+}
+
+.role-management-page .role-link-edit:hover {
+    color: var(--role-primary-hover);
+}
+
+.role-management-page .role-link-delete {
+    color: var(--role-danger);
+}
+
+.role-management-page .role-link-delete:hover {
+    color: #b91c1c;
+}
+
+.role-management-page .role-pagination {
+    padding: 1rem;
+    border-top: 1px solid var(--role-border);
+}
+
+.role-management-page .role-pagination nav[role="navigation"] {
+    color: var(--role-muted);
+}
+
+.role-management-page .role-pagination nav[role="navigation"] a,
+.role-management-page .role-pagination nav[role="navigation"] span {
+    border-color: var(--role-border) !important;
+}
+
+.role-management-page .role-empty-state {
+    margin: 1rem;
+    border: 1px dashed var(--role-border);
+    border-radius: 8px;
+    background: #f8fafc;
+    padding: 2rem;
+    text-align: center;
+}
+
+.role-management-page .role-empty-state h3 {
+    margin: 0;
+    color: var(--role-text);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.role-management-page .role-empty-state p {
+    margin: 0.45rem auto 1rem;
+    max-width: 34rem;
+    color: var(--role-muted);
+    font-size: 0.875rem;
+}
+
+.role-management-page .role-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.role-management-page .role-field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.role-management-page .role-field {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.role-management-page .role-info-card > .role-field {
+    padding: 0 1rem 1rem;
+}
+
+.role-management-page .role-field span {
+    color: var(--role-text);
+    font-size: 0.8125rem;
+    font-weight: 800;
+}
+
+.role-management-page .role-input {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--role-border);
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 0.65rem 0.8rem;
+    color: var(--role-text);
+    font-size: 0.875rem;
+    outline: none;
+}
+
+.role-management-page .role-input::placeholder {
+    color: #94a3b8;
+}
+
+.role-management-page .role-input:hover {
+    border-color: #cbd5e1;
+}
+
+.role-management-page .role-input:focus {
+    border-color: var(--role-primary);
+    box-shadow: 0 0 0 3px rgba(201, 154, 61, 0.16);
+}
+
+.role-management-page .role-input:disabled {
+    cursor: not-allowed;
+    background: #f1f5f9;
+    color: var(--role-muted);
+}
+
+.role-management-page .role-textarea {
+    min-height: 5.75rem;
+    resize: vertical;
+}
+
+.role-management-page .role-error,
+.role-management-page .role-help {
+    color: #b42318;
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.role-management-page .role-help {
+    color: var(--role-muted);
+}
+
+.role-management-page .role-permission-header {
+    align-items: center;
+}
+
+.role-management-page .role-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.role-management-page .role-permission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.85rem;
+    padding: 1rem;
+}
+
+.role-management-page .role-permission-card {
+    align-self: start;
+    border: 1px solid var(--role-border-soft);
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.role-management-page .role-permission-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border-bottom: 1px solid var(--role-border-soft);
+}
+
+.role-management-page .role-permission-card-head h4 {
+    margin: 0;
+    color: var(--role-text);
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+.role-management-page .role-permission-card-head span {
+    color: var(--role-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.role-management-page .role-group-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--role-muted);
+    font-size: 0.75rem;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.role-management-page .role-permission-list {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.85rem;
+}
+
+.role-management-page .role-permission-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: flex-start;
+    min-height: 3.125rem;
+    border: 1px solid var(--role-border-soft);
+    border-radius: 8px;
+    background: #f8fafc;
+    padding: 0.65rem;
+    cursor: pointer;
+}
+
+.role-management-page .role-permission-option:hover {
+    border-color: rgba(201, 154, 61, 0.45);
+    background: #ffffff;
+}
+
+.role-management-page .role-permission-option strong,
+.role-management-page .role-permission-option small {
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.role-management-page .role-permission-option strong {
+    color: var(--role-text);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.role-management-page .role-permission-option small {
+    margin-top: 0.2rem;
+    color: var(--role-muted);
+    font-size: 0.75rem;
+}
+
+.role-management-page input[type="checkbox"] {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: 0.1rem;
+    accent-color: var(--role-primary);
+    cursor: pointer;
+}
+
+.role-management-page .role-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .role-management-page {
+        margin: -1.5rem;
+        padding: 1.75rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .role-management-page {
+        margin: -1.75rem;
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .role-management-page .role-page-heading,
+    .role-management-page .role-card-header,
+    .role-management-page .role-permission-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .role-management-page .role-toolbar,
+    .role-management-page .role-form-actions {
+        justify-content: stretch;
+    }
+
+    .role-management-page .role-toolbar .role-btn,
+    .role-management-page .role-form-actions .role-btn,
+    .role-management-page .role-page-heading .role-btn {
+        width: 100%;
+    }
+
+    .role-management-page .role-table thead {
+        display: none;
+    }
+
+    .role-management-page .role-table,
+    .role-management-page .role-table tbody,
+    .role-management-page .role-table tr,
+    .role-management-page .role-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .role-management-page .role-table tr {
+        border-bottom: 1px solid var(--role-border);
+        padding: 0.65rem 0;
+    }
+
+    .role-management-page .role-table tr:last-child {
+        border-bottom: 0;
+    }
+
+    .role-management-page .role-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        border-bottom: 0;
+        padding: 0.45rem 1rem;
+        text-align: right;
+    }
+
+    .role-management-page .role-table td::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        color: var(--role-muted);
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    .role-management-page .role-name-cell {
+        justify-content: flex-end;
+    }
+
+    .role-management-page .role-description {
+        text-align: right;
+    }
+
+    .role-management-page .role-actions {
+        justify-content: flex-end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-management-page a,
+    .role-management-page button,
+    .role-management-page input,
+    .role-management-page textarea {
+        transition: none;
+    }
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-modal-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-modal-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.4);
+    border-radius: 9999px;
+}
+.custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7);
+}
+
+/* Instructor curriculum builder: scoped so other instructor/admin forms are untouched. */
+.curriculum-builder .curriculum-lesson-form > :is(div, fieldset) {
+    border-radius: 0.875rem;
+}
+
+.curriculum-builder .curriculum-lesson-form :is(input, select, textarea) {
+    border-radius: 0.75rem;
+}
+
+.dark .curriculum-builder .curriculum-lesson-form > :is(div, fieldset),
+.dark .curriculum-builder .curriculum-lesson-form [class~="bg-white"] {
+    border-color: #334155;
+    background-color: #0f172a;
+}
+
+.dark .curriculum-builder .curriculum-lesson-form :is(input, select, textarea) {
+    border-color: #475569;
+    background-color: #020617;
+    color: #f8fafc;
+}
+
+.dark .curriculum-builder .curriculum-lesson-form :is(.text-slate-700, .text-slate-800, .text-slate-950) {
+    color: #e2e8f0;
+}
+
+.dark .curriculum-builder .curriculum-lesson-form .text-slate-500 {
+    color: #94a3b8;
+}
+
+/* Status is communicated by its text label; omit decorative colored dots. */
+span[class~="rounded-full"][class~="h-1.5"][class~="w-1.5"],
+span[class~="rounded-full"][class~="h-2"][class~="w-2"] {
+    display: none !important;
+}
+
+@media print {
+    .learning-quiz-panel,
+    [data-quiz-player],
+    [data-quiz-active],
+    .quiz-print-hidden {
+        display: none !important;
+    }
+}
